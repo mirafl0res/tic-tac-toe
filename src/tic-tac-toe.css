@@ -5,11 +5,11 @@
   align-items: center;
 
   box-sizing: border-box;
-  border: rgb(192, 130, 22) solid 2px;
-  border-radius: 5%;
+  border: rgb(192, 130, 22) solid 5px;
+  border-radius: 10px;
   background-color: rgb(54, 22, 22);
-  margin: 0 auto;
-  width: clamp(350px, 60vw, 500px);
+  margin: auto;
+  width: clamp(300px, 90vmin, 450px);
   aspect-ratio: 1 / 1;
 }
 
