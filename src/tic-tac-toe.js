@@ -1,4 +1,5 @@
-const Game = {
+
+export const Game = {
   size: 3,
   currentPlayer: "X",
 
@@ -52,4 +53,4 @@ const Game = {
   },
 };
 
-Game.init();
+
