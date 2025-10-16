@@ -9,7 +9,7 @@
   border-radius: 5%;
   background-color: rgb(54, 22, 22);
   margin: 0 auto;
-  width: clamp(200px, 60vw, 400px);
+  width: clamp(350px, 60vw, 500px);
   aspect-ratio: 1 / 1;
 }
 
