@@ -6,6 +6,9 @@ body {
   width: 100vw;
   height: 100vh;
   background-color:rgba(48, 18, 18, 0.901);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .container {
@@ -18,7 +21,7 @@ body {
 }
 
 .board {
-  width: 50vmin;
+  width: 60vmin;
   aspect-ratio: 1 / 1;
   
   border: solid 5px;
