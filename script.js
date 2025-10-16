@@ -1,4 +1,7 @@
 const Game = {
+  size: 3,
+  currentPlayer: "X",
+
   renderBoard() {
     const board = document.createElement("div");
     board.classList.add("board");
@@ -7,9 +10,8 @@ const Game = {
 
   renderSquares() {
     const board = document.querySelector(".board");
-    const size = 3;
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
+    for (let y = 0; y < this.size; y++) {
+      for (let x = 0; x < this.size; x++) {
         const square = document.createElement("div");
         square.classList.add("board__square");
         square.dataset.posY = y;
@@ -19,9 +21,28 @@ const Game = {
     }
   },
 
+  attachListeners() {
+    const squares = document.querySelectorAll(".board__square");
+    squares.forEach((square) => {
+      square.addEventListener("click", () => {
+        this.handleClick(square);
+      });
+    });
+  },
+
+  handleClick(square) {
+    if (square.textContent !== "") {
+      return;
+    }
+    square.textContent = this.currentPlayer;
+    // MARK: TODO: Separate player switching from handleClick (implement SRP)
+    this.currentPlayer = this.currentPlayer === "X" ? "0" : "X";
+  },
+
   init() {
     this.renderBoard();
     this.renderSquares();
+    this.attachListeners();
   },
 };
 
