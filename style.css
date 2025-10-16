@@ -5,7 +5,7 @@
 body {
   width: 100vw;
   height: 100vh;
-  background-color:rgba(48, 18, 18, 0.901);
+  background-color: rgba(48, 18, 18, 0.901);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -23,7 +23,7 @@ body {
 .board {
   width: 60vmin;
   aspect-ratio: 1 / 1;
-  
+
   border: solid 5px;
   background-color: black;
 
@@ -31,11 +31,12 @@ body {
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   gap: 2px;
-
-  
 }
 
 .board__square {
-  /* border: solid 2px; */
-  background-color:burlywood;
+  background-color: burlywood;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10vmin;
 }
