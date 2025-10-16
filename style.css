@@ -12,6 +12,11 @@
 } */
 
 #tic-tac-toe {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
   box-sizing: border-box;
   border: rgb(192, 130, 22) solid 2px;
   border-radius: 5%;
@@ -19,9 +24,6 @@
   margin: 0 auto;
   width: clamp(200px, 60vw, 400px);
   aspect-ratio: 1 / 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .board {

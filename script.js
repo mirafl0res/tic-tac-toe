@@ -3,31 +3,31 @@ const Game = {
   currentPlayer: "X",
 
   renderGameContainer() {
-    const container = document.createElement("div");
-    
+    this.container = document.createElement("div");
+    this.container.id = "tic-tac-toe";
+    document.body.appendChild(this.container);
   },
 
   renderBoard() {
-    const board = document.createElement("div");
-    board.classList.add("board");
-    document.querySelector(".container").appendChild(board);
+    this.board = document.createElement("div");
+    this.board.classList.add("board");
+    this.container.appendChild(this.board);
   },
 
   renderSquares() {
-    const board = document.querySelector(".board");
     for (let y = 0; y < this.size; y++) {
       for (let x = 0; x < this.size; x++) {
         const square = document.createElement("div");
         square.classList.add("board__square");
         square.dataset.posY = y;
         square.dataset.posX = x;
-        board.appendChild(square);
+       this.board.appendChild(square);
       }
     }
   },
 
   attachListeners() {
-    const squares = document.querySelectorAll(".board__square");
+    const squares = this.board.querySelectorAll(".board__square");
     squares.forEach((square) => {
       square.addEventListener("click", () => {
         this.handleClick(square);
@@ -41,10 +41,11 @@ const Game = {
     }
     square.textContent = this.currentPlayer;
     // MARK: TODO: Separate player switching from handleClick (implement SRP)
-    this.currentPlayer = this.currentPlayer === "X" ? "0" : "X";
+    this.currentPlayer = this.currentPlayer === "X" ? "O" : "X";
   },
 
   init() {
+    this.renderGameContainer();
     this.renderBoard();
     this.renderSquares();
     this.attachListeners();
