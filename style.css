@@ -1,32 +1,34 @@
-* {
+/* * {
   margin: 0;
   padding: 0;
 }
-body {
+/* body {
   width: 100vw;
   height: 100vh;
-  background-color: rgba(48, 18, 18, 0.901);
+  background-color: rgb(40, 40, 39);
   display: flex;
   justify-content: center;
   align-items: center;
-}
+} */
 
-.container {
-  border: solid 2px;
-  height: 100%;
-  width: 100%;
+#tic-tac-toe {
+  box-sizing: border-box;
+  border: rgb(192, 130, 22) solid 2px;
+  border-radius: 5%;
+  background-color: rgb(54, 22, 22);
+  margin: 0 auto;
+  width: clamp(200px, 60vw, 400px);
+  aspect-ratio: 1 / 1;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .board {
-  width: 60vmin;
+  width: 90%;
   aspect-ratio: 1 / 1;
-
   border: solid 5px;
   background-color: black;
-
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);

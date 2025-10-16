@@ -2,6 +2,11 @@ const Game = {
   size: 3,
   currentPlayer: "X",
 
+  renderGameContainer() {
+    const container = document.createElement("div");
+    
+  },
+
   renderBoard() {
     const board = document.createElement("div");
     board.classList.add("board");
