@@ -1,3 +1,4 @@
+import "./tic-tac-toe.css";
 
 export const Game = {
   size: 3,
@@ -22,7 +23,7 @@ export const Game = {
         square.classList.add("board__square");
         square.dataset.posY = y;
         square.dataset.posX = x;
-       this.board.appendChild(square);
+        this.board.appendChild(square);
       }
     }
   },
@@ -52,5 +53,3 @@ export const Game = {
     this.attachListeners();
   },
 };
-
-
