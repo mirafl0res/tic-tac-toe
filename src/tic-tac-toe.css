@@ -10,11 +10,20 @@
   background-color: rgb(54, 22, 22);
   margin: auto;
   width: clamp(300px, 90vmin, 450px);
+  margin: auto;
+
+  width: clamp(300px, 90vmin, 450px);
   aspect-ratio: 1 / 1;
 }
 
+#tic-tac-toe .board__title {
+  /* order: -1; */
+  color: rgb(210, 197, 19);
+  font-size: 2rem;
+}
+
 #tic-tac-toe .board {
-  width: 90%;
+  width: 80%;
   aspect-ratio: 1 / 1;
   border: solid 5px;
   background-color: black;
