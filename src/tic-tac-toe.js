@@ -4,6 +4,7 @@ export const Game = {
   size: 3,
   currentPlayer: "X",
 
+  // #region ----- Rendering Methods -----
   renderGameContainer() {
     this.container = document.createElement("div");
     this.container.id = "tic-tac-toe";
@@ -34,7 +35,9 @@ export const Game = {
       }
     }
   },
+  // #endregion
 
+  // #region ----- Event Handlers -----
   attachListeners() {
     const squares = this.board.querySelectorAll(".board__square");
     squares.forEach((square) => {
@@ -55,15 +58,22 @@ export const Game = {
     // MARK: TODO: Separate player switching from handleClick (implement SRP)
     this.currentPlayer = this.currentPlayer === "X" ? "O" : "X";
   },
+  // #endregion
 
+  // region ----- Game Logic -----
   checkWinCondition(clickedSquare) {
     const posX = Number(clickedSquare.dataset.posX);
     const posY = Number(clickedSquare.dataset.posY);
 
-    const row = document.querySelectorAll(`.board__square[data-pos-y="${posY}"]`);
-    const column = document.querySelectorAll(`.board__square[data-pos-x="${posX}"]`);
+    const row = document.querySelectorAll(
+      `.board__square[data-pos-y="${posY}"]`
+    );
+    const column = document.querySelectorAll(
+      `.board__square[data-pos-x="${posX}"]`
+    );
 
-    const squareBelongsToPlayer = (square) => square.textContent === this.currentPlayer;
+    const squareBelongsToPlayer = (square) =>
+      square.textContent === this.currentPlayer;
     const rowBelongsToPlayer = [...row].every(squareBelongsToPlayer);
     const columnBelongsToPlayer = [...column].every(squareBelongsToPlayer);
 
@@ -71,8 +81,9 @@ export const Game = {
     return rowBelongsToPlayer || columnBelongsToPlayer;
   },
 
+  // endregion
 
-/* Från Copilot:
+  /* Från Copilot:
   displayGameStatus(isWin) {
     if (isWin) {
       this.title.textContent = `Player ${this.currentPlayer} wins!`;
