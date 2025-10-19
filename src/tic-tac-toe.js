@@ -10,6 +10,13 @@ export const Game = {
     document.body.appendChild(this.container);
   },
 
+  renderTitle() {
+    this.title = document.createElement("div");
+    this.title.classList.add("board__title");
+    this.title.textContent = "Tic-Tac-Toe";
+    this.container.appendChild(this.title);
+  },
+
   renderBoard() {
     this.board = document.createElement("div");
     this.board.classList.add("board");
@@ -48,8 +55,11 @@ export const Game = {
 
   init() {
     this.renderGameContainer();
+    this.renderTitle();
     this.renderBoard();
     this.renderSquares();
     this.attachListeners();
   },
 };
+
+
