@@ -25,14 +25,19 @@ export const Game = {
   },
 
   renderSquares() {
+    this.squares = [];
+    
     for (let y = 0; y < this.size; y++) {
+      const row = [];
       for (let x = 0; x < this.size; x++) {
         const square = document.createElement("div");
         square.classList.add("board__square");
         square.dataset.posY = y;
         square.dataset.posX = x;
         this.board.appendChild(square);
+        row.push(square);
       }
+      this.squares.push(row);
     }
   },
   // #endregion
@@ -51,7 +56,6 @@ export const Game = {
     if (square.textContent !== "") return;
 
     square.textContent = this.currentPlayer;
-    console.log("New click");
 
     this.checkWinCondition(square);
 
@@ -65,23 +69,26 @@ export const Game = {
     const posX = Number(clickedSquare.dataset.posX);
     const posY = Number(clickedSquare.dataset.posY);
 
-    const row = document.querySelectorAll(
-      `.board__square[data-pos-y="${posY}"]`
-    );
-    const column = document.querySelectorAll(
-      `.board__square[data-pos-x="${posX}"]`
-    );
+    // returns true when the given square belongs to the current player
     const squareBelongsToPlayer = (square) =>
       square.textContent === this.currentPlayer;
-    const rowWin = [...row].every(squareBelongsToPlayer);
-    const columnWin = [...column].every(squareBelongsToPlayer);
 
-    //this.displayGameStatus(rowWin || columnWin);
-    return rowWin || columnWin;
+    const rowWin = this.squares[posY].every(squareBelongsToPlayer);
+    const columnWin = this.squares.every((row) =>
+      squareBelongsToPlayer(row[posX])
+    );
+
+    const diagonalWin = this.diagonals.some((diagonal) =>
+      diagonal.every((pos) =>
+        squareBelongsToPlayer(this.squares[pos.y][pos.x])
+      )
+    );
+
+    return console.log(rowWin || columnWin || diagonalWin);
   },
 
   defineDiagonals() {
-    const diagonals = [];
+    this.diagonals = [];
 
     const diagonal1 = [];
     const diagonal2 = [];
@@ -90,7 +97,7 @@ export const Game = {
       diagonal1.push({ x: i, y: i });
       diagonal2.push({ x: this.size - 1 - i, y: i });
     }
-    diagonals.push(diagonal1, diagonal2);
+    this.diagonals.push(diagonal1, diagonal2);
   },
 
   // endregion
