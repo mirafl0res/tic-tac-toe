@@ -45,13 +45,43 @@ export const Game = {
   },
 
   handleClick(square) {
-    if (square.textContent !== "") {
-      return;
-    }
+    if (square.textContent !== "") return;
+
     square.textContent = this.currentPlayer;
+    console.log("New click");
+
+    this.checkWinCondition(square);
+
     // MARK: TODO: Separate player switching from handleClick (implement SRP)
     this.currentPlayer = this.currentPlayer === "X" ? "O" : "X";
   },
+
+  checkWinCondition(clickedSquare) {
+    const posX = Number(clickedSquare.dataset.posX);
+    const posY = Number(clickedSquare.dataset.posY);
+
+    const row = document.querySelectorAll(`.board__square[data-pos-y="${posY}"]`);
+    const column = document.querySelectorAll(`.board__square[data-pos-x="${posX}"]`);
+
+    const squareBelongsToPlayer = (square) => square.textContent === this.currentPlayer;
+    const rowBelongsToPlayer = [...row].every(squareBelongsToPlayer);
+    const columnBelongsToPlayer = [...column].every(squareBelongsToPlayer);
+
+    //this.displayGameStatus(rowBelongsToPlayer || columnBelongsToPlayer);
+    return rowBelongsToPlayer || columnBelongsToPlayer;
+  },
+
+
+/* Från Copilot:
+  displayGameStatus(isWin) {
+    if (isWin) {
+      this.title.textContent = `Player ${this.currentPlayer} wins!`;
+      this.board.querySelectorAll(".board__square").forEach((square) => {
+        square.style.pointerEvents = "none";
+      });
+    }
+  },
+*/
 
   init() {
     this.renderGameContainer();
@@ -61,5 +91,3 @@ export const Game = {
     this.attachListeners();
   },
 };
-
-
