@@ -4,7 +4,7 @@ export const Game = {
   size: 3,
   currentPlayer: "X",
 
-  // #region ----- Rendering Methods -----
+  //#region ----- UI rendering -----
   renderGameContainer() {
     this.container = document.createElement("div");
     this.container.id = "tic-tac-toe";
@@ -26,7 +26,7 @@ export const Game = {
 
   renderSquares() {
     this.squares = [];
-    
+
     for (let y = 0; y < this.size; y++) {
       const row = [];
       for (let x = 0; x < this.size; x++) {
@@ -42,7 +42,7 @@ export const Game = {
   },
   // #endregion
 
-  // #region ----- Event Handlers -----
+  //#region ----- Event Handlers -----
   attachListeners() {
     const squares = this.board.querySelectorAll(".board__square");
     squares.forEach((square) => {
@@ -57,36 +57,14 @@ export const Game = {
 
     square.textContent = this.currentPlayer;
 
-    this.checkWinCondition(square);
+    this.checkWinConditions(square);
 
     // MARK: TODO: Separate player switching from handleClick (implement SRP)
     this.currentPlayer = this.currentPlayer === "X" ? "O" : "X";
   },
   // #endregion
 
-  // region ----- Game Logic -----
-  checkWinCondition(clickedSquare) {
-    const posX = Number(clickedSquare.dataset.posX);
-    const posY = Number(clickedSquare.dataset.posY);
-
-    // returns true when the given square belongs to the current player
-    const squareBelongsToPlayer = (square) =>
-      square.textContent === this.currentPlayer;
-
-    const rowWin = this.squares[posY].every(squareBelongsToPlayer);
-    const columnWin = this.squares.every((row) =>
-      squareBelongsToPlayer(row[posX])
-    );
-
-    const diagonalWin = this.diagonals.some((diagonal) =>
-      diagonal.every((pos) =>
-        squareBelongsToPlayer(this.squares[pos.y][pos.x])
-      )
-    );
-
-    return console.log(rowWin || columnWin || diagonalWin);
-  },
-
+  //#region ----- Game Logic -----
   defineDiagonals() {
     this.diagonals = [];
 
@@ -100,7 +78,44 @@ export const Game = {
     this.diagonals.push(diagonal1, diagonal2);
   },
 
-  // endregion
+  squareBelongsToPlayer(square) {
+    return square.textContent === this.currentPlayer;
+  },
+
+  checkWinConditions(clickedSquare) {
+    const posX = Number(clickedSquare.dataset.posX);
+    const posY = Number(clickedSquare.dataset.posY);
+
+    const rowWin = this.isRowWin(posY);
+    const columnWin = this.isColumnWin(posX);
+    const diagonalWin = this.isDiagonalWin();
+
+    console.log(rowWin || columnWin || diagonalWin)
+    return rowWin || columnWin || diagonalWin;
+  },
+
+  //#endregion
+
+  //#region ----- Win Conditions -----
+  isDiagonalWin() {
+    return this.diagonals.some((diagonal) =>
+      diagonal.every((pos) =>
+        this.squareBelongsToPlayer(this.squares[pos.y][pos.x])
+      )
+    );
+  },
+
+  isRowWin(posY) {
+    return this.squares[posY].every((square) =>
+      this.squareBelongsToPlayer(square)
+    );
+  },
+
+  isColumnWin(posX) {
+    return this.squares.every((row) => this.squareBelongsToPlayer(row[posX]));
+  },
+
+  // #endregion
 
   init() {
     this.renderGameContainer();
