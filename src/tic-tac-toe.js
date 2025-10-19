@@ -90,8 +90,11 @@ export const Game = {
     const columnWin = this.isColumnWin(posX);
     const diagonalWin = this.isDiagonalWin();
 
-    console.log(rowWin || columnWin || diagonalWin)
-    return rowWin || columnWin || diagonalWin;
+    const win = rowWin || columnWin || diagonalWin;
+    if (!win) console.log(`No winner yet!`);
+    if (win) console.log(`${this.currentPlayer} wins!`);
+
+    return win;
   },
 
   //#endregion
@@ -116,6 +119,7 @@ export const Game = {
   },
 
   // #endregion
+
 
   init() {
     this.renderGameContainer();
