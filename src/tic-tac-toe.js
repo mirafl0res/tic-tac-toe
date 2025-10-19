@@ -71,28 +71,29 @@ export const Game = {
     const column = document.querySelectorAll(
       `.board__square[data-pos-x="${posX}"]`
     );
-
     const squareBelongsToPlayer = (square) =>
       square.textContent === this.currentPlayer;
-    const rowBelongsToPlayer = [...row].every(squareBelongsToPlayer);
-    const columnBelongsToPlayer = [...column].every(squareBelongsToPlayer);
+    const rowWin = [...row].every(squareBelongsToPlayer);
+    const columnWin = [...column].every(squareBelongsToPlayer);
 
-    //this.displayGameStatus(rowBelongsToPlayer || columnBelongsToPlayer);
-    return rowBelongsToPlayer || columnBelongsToPlayer;
+    //this.displayGameStatus(rowWin || columnWin);
+    return rowWin || columnWin;
+  },
+
+  defineDiagonals() {
+    const diagonals = [];
+
+    const diagonal1 = [];
+    const diagonal2 = [];
+
+    for (let i = 0; i < this.size; i++) {
+      diagonal1.push({ x: i, y: i });
+      diagonal2.push({ x: this.size - 1 - i, y: i });
+    }
+    diagonals.push(diagonal1, diagonal2);
   },
 
   // endregion
-
-  /* Från Copilot:
-  displayGameStatus(isWin) {
-    if (isWin) {
-      this.title.textContent = `Player ${this.currentPlayer} wins!`;
-      this.board.querySelectorAll(".board__square").forEach((square) => {
-        square.style.pointerEvents = "none";
-      });
-    }
-  },
-*/
 
   init() {
     this.renderGameContainer();
@@ -100,5 +101,6 @@ export const Game = {
     this.renderBoard();
     this.renderSquares();
     this.attachListeners();
+    this.defineDiagonals();
   },
 };
