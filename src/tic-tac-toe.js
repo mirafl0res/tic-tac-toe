@@ -4,7 +4,7 @@ export const Game = {
   size: 3,
   currentPlayer: "X",
 
-  //#region ----- UI rendering -----
+  // ----- UI rendering -----
   renderGameContainer() {
     this.container = document.createElement("div");
     this.container.id = "tic-tac-toe";
@@ -40,9 +40,8 @@ export const Game = {
       this.squares.push(row);
     }
   },
-  // #endregion
 
-  //#region ----- Event Handlers -----
+  // ----- Event Handlers -----
   attachListeners() {
     const squares = this.board.querySelectorAll(".board__square");
     squares.forEach((square) => {
@@ -59,12 +58,10 @@ export const Game = {
 
     this.checkWinConditions(square);
 
-    // MARK: TODO: Separate player switching from handleClick (implement SRP)
     this.currentPlayer = this.currentPlayer === "X" ? "O" : "X";
   },
-  // #endregion
 
-  //#region ----- Game Logic -----
+  // ----- Game Logic -----
   defineDiagonals() {
     this.diagonals = [];
 
@@ -97,29 +94,24 @@ export const Game = {
     return win;
   },
 
-  //#endregion
-
-  //#region ----- Win Conditions -----
+  // ----- Win Conditions -----
   isDiagonalWin() {
     return this.diagonals.some((diagonal) =>
       diagonal.every((pos) =>
-        this.squareBelongsToPlayer(this.squares[pos.y][pos.x])
-      )
+        this.squareBelongsToPlayer(this.squares[pos.y][pos.x]),
+      ),
     );
   },
 
   isRowWin(posY) {
     return this.squares[posY].every((square) =>
-      this.squareBelongsToPlayer(square)
+      this.squareBelongsToPlayer(square),
     );
   },
 
   isColumnWin(posX) {
     return this.squares.every((row) => this.squareBelongsToPlayer(row[posX]));
   },
-
-  // #endregion
-
 
   init() {
     this.renderGameContainer();
